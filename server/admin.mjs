@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as store from './store.mjs';
 import { KEYS_DIR } from './config.mjs';
-import { addApi, json, readBody, PAGES } from './http.mjs';
+import { addApi, json, readBody, PAGES, clientIp } from './http.mjs';
 import { PRIZE, season } from './games.mjs';
 import { cityHooks } from './city-room.mjs';
 
@@ -22,7 +22,7 @@ const fails = new Map();                 // ip -> [times]
 function owner(req, res) {
   const key = ownerKey();
   if (!key) { json(res, 503, { error: 'The admin page is shut: no owner key yet. Put one long random line (24+ characters) in admin.txt in the keys folder, then reload.' }); return false; }
-  const ip = req.socket.remoteAddress || '';
+  const ip = clientIp(req);
   const recent = (fails.get(ip) || []).filter(t => Date.now() - t < 10 * 60e3);
   if (recent.length >= 5) { json(res, 429, { error: 'Too many wrong keys. Wait ten minutes.' }); return false; }
   const given = String(req.headers['x-owner-key'] || '');

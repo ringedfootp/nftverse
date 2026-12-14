@@ -1,7 +1,7 @@
 // Friends, invites, reports, where people are, and the "first steps" achievement.
 // Where someone is, is said in words ("In the city", "In a ranked game", "Offline"): no dots.
 import * as store from './store.mjs';
-import { addApi, json, readBody } from './http.mjs';
+import { addApi, json, readBody, clientIp } from './http.mjs';
 import { auth } from './accounts.mjs';
 import { cityHooks } from './city-room.mjs';
 import { inRanked } from './ranked-lock.mjs';
@@ -91,7 +91,7 @@ addApi('POST /api/report', async (req, res) => {
   const b = await readBody(req);
   const name = String(b.name || '').slice(0, 40);
   if (!name) return json(res, 400, { error: 'Who are you reporting?' });
-  const key = a?.player ? 'v' + a.player.verse_id : 'ip' + req.socket.remoteAddress;
+  const key = a?.player ? 'v' + a.player.verse_id : 'ip' + clientIp(req);
   const times = (reportsBy.get(key) || []).filter(t => Date.now() - t < 3600e3);
   if (times.length >= 5) return json(res, 429, { error: 'You have sent a lot of reports this hour. Thank you, we have them.' });
   reportsBy.set(key, [...times, Date.now()]);

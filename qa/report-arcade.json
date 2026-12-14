@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T14:08:02.214Z",
+ "at": "2026-12-14T14:43:34.589Z",
  "passed": 22,
  "failed": 0,
  "results": [
@@ -32,7 +32,7 @@
    "ok": true,
    "extra": {
     "jumps": 1,
-    "vy": -70,
+    "vy": 230,
     "ground": 0
    }
   },
@@ -75,15 +75,15 @@
     [
      "#1",
      "DeskRacer",
-     "64.83 s",
-     "553",
+     "65.47 s",
+     "541",
      "+45"
     ],
     [
      "#2",
      "PhoneRacer",
-     "79.67 s",
-     "207",
+     "81.00 s",
+     "180",
      "+30"
     ]
    ]
@@ -96,8 +96,8 @@
    "name": "board: today shows both racers, the winner first",
    "ok": true,
    "extra": [
-    "1 DeskRacer 553",
-    "2 PhoneRacer 207"
+    "1 DeskRacer 541",
+    "2 PhoneRacer 180"
    ]
   },
   {

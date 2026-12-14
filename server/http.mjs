@@ -2,7 +2,8 @@
 // tools, QA shots, data stores and source art stay private.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, PRODUCT, VERSION, DATA_DIR } from './config.mjs';
+import crypto from 'node:crypto';
+import { ROOT, PRODUCT, VERSION, DATA_DIR, KEYS_DIR } from './config.mjs';
 import { cityHooks } from './city-room.mjs';
 
 const TYPES = {
@@ -36,7 +37,30 @@ export function readBody(req, limit = 64 * 1024) {
 }
 
 api['GET /api/config'] = (req, res) => json(res, 200, { product: PRODUCT, version: VERSION });
-api['GET /api/time'] = (req, res) => json(res, 200, { now: Date.now() });
+// the race clock is read straight from this machine (not through the public site's relay), so it may be asked cross-site
+api['GET /api/time'] = (req, res) => json(res, 200, { now: Date.now() }, { 'Access-Control-Allow-Origin': '*' });
+// where the live rooms are. Served from this machine: "right here". The public site answers the same path with this machine's tunnel address.
+api['GET /api/door'] = (req, res) => json(res, 200, { url: '' });
+
+// The visitor's address, for rate limits. Behind the public site's relay it arrives as x-nv-ip, trusted only with the door key
+// (door-key.txt in the keys folder, KEYS_DIR; the same value as the site's NV_DOOR_KEY secret). Straight through the tunnel it is
+// Cloudflare's cf-connecting-ip, trusted only when the connection itself comes from this machine (cloudflared).
+let doorKey;
+function readDoorKey() {
+  if (doorKey === undefined) { try { doorKey = fs.readFileSync(path.join(KEYS_DIR, 'door-key.txt'), 'utf8').split(/\r?\n/)[0].trim(); } catch { doorKey = ''; } if (doorKey.length < 32) doorKey = ''; }
+  return doorKey;
+}
+export function viaDoor(req) {
+  const k = readDoorKey(), given = String(req.headers['x-door-key'] || '');
+  if (!k || given.length !== k.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(given), Buffer.from(k));
+}
+export function clientIp(req) {
+  const raw = req.socket?.remoteAddress || '';
+  if (req.headers['x-nv-ip'] && viaDoor(req)) return 'site:' + String(req.headers['x-nv-ip']).slice(0, 64);
+  if (req.headers['cf-connecting-ip'] && /^(::ffff:)?127\.|^::1$/.test(raw)) return 'cf:' + String(req.headers['cf-connecting-ip']).slice(0, 64);
+  return raw;
+}
 api['GET /api/status'] = (req, res) => {
   let online = 0;
   for (const r of cityHooks.rooms) online += r.state.players.size;

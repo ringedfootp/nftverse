@@ -7,3 +7,8 @@ qa/shots/*.png
 
 # third-party reference screenshots (inspiration board): local only, never published
 design-refs/
+dist/
+.data-live/
+
+# Local Netlify folder
+.netlify

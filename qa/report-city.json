@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T14:03:05.441Z",
+ "at": "2026-12-14T14:41:15.895Z",
  "passed": 35,
  "failed": 0,
  "results": [
@@ -116,53 +116,53 @@
   {
    "name": "A sees B by name",
    "ok": true,
-   "extra": "Guest 5535"
+   "extra": "Guest 9157"
   },
   {
    "name": "B sees A by name",
    "ok": true,
-   "extra": "Guest 8502"
+   "extra": "Guest 3682"
   },
   {
    "name": "guests get a guest tag and no Verse ID",
    "ok": true,
-   "extra": "Guest 8502"
+   "extra": "Guest 3682"
   },
   {
    "name": "A moved with the keyboard",
    "ok": true,
-   "extra": 87
+   "extra": 86
   },
   {
    "name": "B sees A where A is (within 3 px)",
    "ok": true,
    "extra": {
     "onA": [
-     414.17852783203125,
-     468.342735
+     422.1121520996094,
+     467.9924807031248
     ],
     "onB": [
-     414.20001220703125,
-     468.29998779296875
+     422.1000061035156,
+     468
     ]
    }
   },
   {
    "name": "B moved down with the joystick",
    "ok": true,
-   "extra": 80
+   "extra": 81
   },
   {
    "name": "A sees B where B is (within 3 px)",
    "ok": true,
    "extra": {
     "onB": [
-     428.2464599609375,
-     451.35817880096477
+     380.13067626953125,
+     462.164791848145
     ],
     "onA": [
-     428.20001220703125,
-     451.3999938964844
+     380.1000061035156,
+     462.20001220703125
     ]
    }
   },
@@ -178,13 +178,13 @@
    "name": "the word filter blanks a blocked word",
    "ok": true,
    "extra": [
-    "Guest 8502: this is ****"
+    "Guest 3682: this is ****"
    ]
   },
   {
    "name": "click-to-walk moves A",
    "ok": true,
-   "extra": 85
+   "extra": 77
   },
   {
    "name": "a player card opens with Mute",
@@ -194,7 +194,7 @@
    "name": "the server refuses a teleport and snaps back",
    "ok": true,
    "extra": {
-    "x": 329,
+    "x": 344.8,
     "y": 476
    }
   },

@@ -211,6 +211,7 @@ export class RunScene extends Phaser.Scene {
   // what the HUD shows
   status() {
     const st = this.room.state;
+    if (!st || !st.runners) return null;   // the room's first update has not arrived yet (a slow connection)
     const mine = this.local || st.runners.get(this.room.sessionId);
     const list = [...st.runners.values()];
     const myX = mine ? mine.x : 0;

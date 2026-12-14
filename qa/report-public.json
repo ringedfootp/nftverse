@@ -1,0 +1,109 @@
+{
+ "at": "2026-12-14T14:52:59.647Z",
+ "passed": 18,
+ "failed": 0,
+ "results": [
+  {
+   "name": "the site knows where the live city is (a tunnel address)",
+   "ok": true,
+   "extra": {
+    "url": "https://pac-queue-amd-trigger.trycloudflare.com"
+   }
+  },
+  {
+   "name": "API answers through the relay",
+   "ok": true,
+   "extra": {
+    "product": "NFTVERSE",
+    "version": "0.7.0"
+   }
+  },
+  {
+   "name": "the door refuses a wrong key",
+   "ok": true,
+   "extra": 404
+  },
+  {
+   "name": "/board is served",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "/prizes is served",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "/gallery is served",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "/assets/art/wordmark.png is served",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "/vendor/colyseus.js is served",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "the page connects to the tunnel, not to Netlify",
+   "ok": true,
+   "extra": "https://pac-queue-amd-trigger.trycloudflare.com"
+  },
+  {
+   "name": "two players meet through the tunnel",
+   "ok": true,
+   "extra": [
+    "Guest 2789",
+    "Guest 8197"
+   ]
+  },
+  {
+   "name": "B sees A walk",
+   "ok": true,
+   "extra": {
+    "before": 390.6755065917969,
+    "after": 463.8999938964844
+   }
+  },
+  {
+   "name": "chat arrives through the tunnel",
+   "ok": true
+  },
+  {
+   "name": "the race clock is readable from the public page",
+   "ok": true,
+   "extra": {
+    "ok": true,
+    "j": {
+     "now": 1797259977108
+    }
+   }
+  },
+  {
+   "name": "a JPEG Run room opens through the tunnel",
+   "ok": true
+  },
+  {
+   "name": "desktop: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "desktop: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "phone: no console errors",
+   "ok": true,
+   "extra": []
+  }
+ ]
+}

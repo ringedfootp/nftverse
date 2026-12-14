@@ -1,6 +1,6 @@
 {
   "name": "nftverse",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "description": "NFTVERSE: a multiplayer pixel city where your NFT walks around as you.",

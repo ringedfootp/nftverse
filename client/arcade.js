@@ -27,7 +27,8 @@ export function initArcade(state, phaserGame, hooks) {
 }
 
 async function syncClock() {
-  try { const t0 = Date.now(); const r = await fetch('/api/time').then(r => r.json()); const t1 = Date.now(); clockOffset = r.now - (t0 + t1) / 2; } catch { /* keep 0 */ }
+  if (!S.base) return setTimeout(syncClock, 20000);   // the city is resting: read its clock once it is back
+  try { const t0 = Date.now(); const r = await fetch((S.base || '') + '/api/time').then(r => r.json()); const t1 = Date.now(); clockOffset = r.now - (t0 + t1) / 2; } catch { /* keep 0 */ }
 }
 const serverNow = () => Date.now() + clockOffset;
 
@@ -115,6 +116,7 @@ const lobbyText = (s, what) => s.mode === 'ranked' ? `Ranked ${what} · ${s.play
 
 function runHud(scene) {
   const s = scene.status();
+  if (!s) return;
   if (s.phase === 'lobby') { $('runMsg').className = 'runmsg'; $('runMsg').textContent = lobbyText(s, 'race'); }
   else if (s.phase === 'count') countdown($('runMsg'), s.countLeft);
   const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th');
@@ -126,6 +128,7 @@ function runHud(scene) {
 
 function warsHud(scene) {
   const s = scene.status(), el = $('warsMsg');
+  if (!s) return;
   if (s.phase === 'lobby') { el.className = 'runmsg'; el.textContent = lobbyText(s, 'battle') + (s.mode === 'ranked' && s.players < 2 ? ' · needs 2 players' : ''); }
   else if (s.phase === 'count') countdown(el, s.countLeft);
   else if (s.phase === 'play' && s.out) { el.className = 'runmsg'; el.textContent = 'You are out. Watching the rest…'; }

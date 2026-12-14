@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T14:03:14.437Z",
+ "at": "2026-12-14T14:41:25.192Z",
  "passed": 31,
  "failed": 0,
  "results": [
@@ -24,10 +24,10 @@
    "name": "A walks as the NFT (portrait on the character)",
    "ok": true,
    "extra": {
-    "id": "vaw-uuA4D",
+    "id": "W5jOGCORd",
     "name": "TestHolder1",
-    "x": 450.10601806640625,
-    "y": 390.16046142578125,
+    "x": 378.0848693847656,
+    "y": 391.9754333496094,
     "verse": 1,
     "nft": "/portraits/b10ffb3a03fad338fcb28d5ede7fc9e8.png"
    }
@@ -97,10 +97,10 @@
    "name": "A sees the phone player with their NFT and Verse ID #2",
    "ok": true,
    "extra": {
-    "id": "nVTZQQJJt",
+    "id": "PuGHj_9jp",
     "name": "PhoneHolder2",
-    "x": 386.71923828125,
-    "y": 411.9827575683594,
+    "x": 444.2070007324219,
+    "y": 365.4161376953125,
     "verse": 2,
     "nft": "/portraits/2739ef13f111cf0f74f3dfd24d954cf6.png"
    }

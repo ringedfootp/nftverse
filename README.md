@@ -44,9 +44,25 @@ npm install
 npm start        # http://localhost:5920/
 ```
 
-- Version: `VERSION` (0.7.0). Status: built and tested locally; not hosted yet. No coin.
-- Domain: **nftverse.tech**. When hosted, start the server with `PUBLIC_URL=https://nftverse.tech`.
-- Hosting needs an always-on Node server with WebSockets (the city and the games are live rooms); a static host alone cannot run it.
+- Version: `VERSION` (0.8.0). Live at **https://nftverse.tech** (Netlify site `nftverse1`). No coin.
+
+## How the live site works
+
+Netlify serves the pages and pictures. The live city (rooms, chat, games, scores) runs on the owner's PC:
+
+```
+visitor ──► nftverse.tech (Netlify: pages + relay function) ──► PC tunnel ──► game server :5923 (.data-live)
+   └──────────── live rooms (WebSocket) go straight to the PC tunnel ────────────┘
+```
+
+- `start-live-city.cmd` (or `node tools/public.mjs`) starts the game server, a Cloudflare quick tunnel, and tells the
+  site the tunnel's address every 45 s. Restarts never need a republish.
+- When the PC is off, the site stays up and says "The city is resting", then joins by itself when it is back.
+- The door key is `door-key.txt` in the keys folder; Netlify holds the same value as the `NV_DOOR_KEY` secret.
+- Publish: `node tools/build-netlify.mjs`, then `netlify deploy --prod --dir . --functions netlify/functions` from `dist/`
+  (one publish = 15 Netlify credits). Test the copy first: `node tools/dist-serve.mjs` (:5922) and
+  `SITE=http://localhost:5922 node tools/public.mjs`, then `NV_BASE=http://localhost:5922 node tools/qa_public.mjs --resting`.
+- DNS (Porkbun): `ALIAS @ → apex-loadbalancer.netlify.com`, `CNAME www → nftverse1.netlify.app`.
 
 ## What is in it
 - **The city** (`maps/city.tmj`, Kenney CC0 tiles): Genesis Plaza, the Arcade, the Arena, the NFT Gallery, the Collection District (one plot per collection, with live holder counts in words), the Park and the Hall of Fame (the real top three of the season). The landing page's first screen is the live city.
@@ -94,6 +110,7 @@ Run `node tools/make_fixtures.mjs` once. Then each check starts its own server o
 | `node tools/qa_slice4.mjs` | touch stick, friends from cards, an invite into Trait Hunter, ranked JPEG Wars (24) |
 | `node tools/qa_slice5.mjs` | prizes, admin, share card + OG tags, gallery, district, Hall of Fame, coin shower (34) |
 | `node tools/qa_art.mjs` | our ChatGPT art: logo, icons, link previews, Arcade cabinet, the 4 new characters, share card (43) |
+| `NV_BASE=<site> node tools/qa_public.mjs --resting` | the public site: two players meet, walk and chat through the tunnel, a game room opens, pages and pictures come through the relay, and with the PC off the page says the city is resting (27 locally; 18 on the real site without the resting step) |
 
 Screenshots land in `qa/shots/`; reports in `qa/report-*.json`.
 

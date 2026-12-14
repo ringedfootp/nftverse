@@ -6,6 +6,7 @@ import { SKINS, skinCss } from '/lib/world.mjs';
 import { init as initAccount } from '/client/account.js';
 import { initArcade } from '/client/arcade.js';
 import { initSocial } from '/client/social.js';
+import { serverBase } from '/client/net.js';
 
 const $ = id => document.getElementById(id);
 const S = { scene: null, room: null, client: null, mode: 'watch', me: null, skin: Number(localStorage.getItem('nv.skin') || 0), muted: new Set(JSON.parse(localStorage.getItem('nv.muted') || '[]')), chat: [], typing: false, reconnecting: false, product: 'NFTVERSE', version: '' };
@@ -57,7 +58,16 @@ new ResizeObserver(() => {
 }).observe(box);
 
 // ── network ──
-S.client = new Colyseus.Client(location.origin);
+S.base = await serverBase();
+S.client = new Colyseus.Client(S.base || location.origin);
+// the public site's machine may restart and come back on a new address: ask again before retrying
+async function refreshBase() {
+  const b = await serverBase();
+  if (b && b !== S.base) S.client = new Colyseus.Client(b);
+  S.base = b;
+  return b;
+}
+const RESTING = 'The city is resting right now. It opens again soon: this page will join by itself.';
 
 // a join that a newer one overtook (Play pressed while the watch join was still connecting)
 // leaves its own room and returns null, so the page never holds two city connections
@@ -93,8 +103,11 @@ function setLive(n) {
 
 async function watch() {
   S.mode = 'watch';
-  try { if (await join({ spectate: true })) { S.scene.setMode('watch'); hideConn(); } }
-  catch (e) { showConn('The city is offline. Trying again…'); setTimeout(watch, 3000); }
+  try {
+    if (!S.base && !(await refreshBase())) { showConn(RESTING); return setTimeout(watch, 20000); }
+    if (await join({ spectate: true })) { S.scene.setMode('watch'); hideConn(); }
+  }
+  catch (e) { const b = await refreshBase(); showConn(b ? 'The city is offline. Trying again…' : RESTING); setTimeout(watch, b ? 3000 : 20000); }
 }
 
 async function play(options = {}) {
@@ -134,7 +147,7 @@ function lost(code) {
   const again = async () => {
     tries++;
     try { if (wasPlaying) await play(); else await join({ spectate: true }); S.reconnecting = false; hideConn(); }
-    catch (e) { setTimeout(again, Math.min(8000, 1000 * tries)); }
+    catch (e) { const b = await refreshBase(); if (!b) showConn(RESTING); setTimeout(again, b ? Math.min(8000, 1000 * tries) : 20000); }
   };
   setTimeout(again, 800);
 }
@@ -231,12 +244,14 @@ initSocial(S, { closeSheets, toast: t => toast(t), sfx: (k, v) => S.scene?.sfx(k
 // demo walkers: real open-licence NFT pictures, read live by the server, tagged DEMO
 // (a fresh server reads them in the background for ~30 s, so an empty answer is asked again)
 async function loadDemos(tries = 0) {
+  if (!S.base) return setTimeout(() => loadDemos(tries), 20000);   // the city is resting: ask when it is back
   try { const r = await fetch('/api/demo').then(r => r.json()); if (r.demos?.length) return S.scene.addDemos(r.demos); } catch { /* the city works without them */ }
   if (tries < 4) setTimeout(() => loadDemos(tries + 1), 15000 * (tries + 1));
 }
 
 // the Collection District's live counts and the Hall of Fame's real top three, as words in the world
 async function loadPlaces() {
+  if (!S.base) { clearTimeout(S.placesTimer); S.placesTimer = setTimeout(loadPlaces, 20000); return; }
   try { const d = await fetch('/api/district').then(r => r.json()); S.scene?.setDistrict(d.plots); } catch { /* try again later */ }
   try {
     const b = await fetch('/api/board?period=season').then(r => r.json());

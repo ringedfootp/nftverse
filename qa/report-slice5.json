@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T14:10:53.174Z",
+ "at": "2026-12-14T14:46:22.077Z",
  "passed": 34,
  "failed": 0,
  "results": [
@@ -151,7 +151,7 @@
    "name": "coin shower: the toast names the block, once (one city connection)",
    "ok": true,
    "extra": [
-    "Bitcoin block 900,962 was just found: coins are falling in Genesis Plaza for a minute."
+    "Bitcoin block 900,660 was just found: coins are falling in Genesis Plaza for a minute."
    ]
   },
   {

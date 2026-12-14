@@ -192,6 +192,7 @@ export class WarsScene extends Phaser.Scene {
 
   status() {
     const st = this.room.state, now = this.hooks.serverNow();
+    if (!st || !st.players) return null;   // the room's first update has not arrived yet
     const all = [...st.players.values()];
     const me = this.me?.p;
     return {
