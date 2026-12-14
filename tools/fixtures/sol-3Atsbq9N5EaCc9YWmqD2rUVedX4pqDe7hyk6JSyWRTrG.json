@@ -1,0 +1,45 @@
+{
+ "jsonrpc": "2.0",
+ "id": "nv",
+ "result": {
+  "total": 1,
+  "limit": 100,
+  "page": 1,
+  "items": [
+   {
+    "interface": "ProgrammableNFT",
+    "id": "MadLadTestAsset1xxxxxxxxxxxxxxxxxxxxxxxxx",
+    "burnt": false,
+    "content": {
+     "metadata": {
+      "name": "Mad Lad #4201",
+      "attributes": [
+       {
+        "trait_type": "Outfit",
+        "value": "Hoodie"
+       }
+      ]
+     },
+     "links": {
+      "image": "http://localhost:5921/assets/fixtures/e.png"
+     },
+     "files": [
+      {
+       "uri": "http://localhost:5921/assets/fixtures/e.png",
+       "cdn_uri": "http://localhost:5921/assets/fixtures/e.png"
+      }
+     ]
+    },
+    "grouping": [
+     {
+      "group_key": "collection",
+      "group_value": "J1S9H3QjnRtBbbuD4HjPV6RpRhwuk4zKbxsnCHuTgh9w"
+     }
+    ],
+    "ownership": {
+     "owner": "3Atsbq9N5EaCc9YWmqD2rUVedX4pqDe7hyk6JSyWRTrG"
+    }
+   }
+  ]
+ }
+}

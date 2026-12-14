@@ -1,0 +1,36 @@
+# Chat and gamer-tag filter. One word per line, lower case, letters only.
+# A message word that contains one of these is replaced with stars. Add lines as needed.
+nigger
+nigga
+faggot
+fagot
+retard
+tranny
+kike
+chink
+spic
+wetback
+cunt
+rapist
+rape
+nazi
+hitler
+heil
+kys
+killyourself
+pedo
+paedo
+cocksucker
+motherfucker
+fuck
+shit
+bitch
+whore
+slut
+dick
+pussy
+porn
+scam
+drainer
+seedphrase
+privatekey

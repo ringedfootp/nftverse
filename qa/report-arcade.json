@@ -1,0 +1,147 @@
+{
+ "at": "2026-12-14T14:08:02.214Z",
+ "passed": 22,
+ "failed": 0,
+ "results": [
+  {
+   "name": "landing: demo walkers roam the plaza, tagged DEMO",
+   "ok": true,
+   "extra": {
+    "n": 3,
+    "name": "DEMO · Test Walker #1",
+    "hasPic": true,
+    "online": 0
+   }
+  },
+  {
+   "name": "landing: demo walkers are not counted as players",
+   "ok": true,
+   "extra": 0
+  },
+  {
+   "name": "landing: tapping a demo says it is a demo and offers import",
+   "ok": true,
+   "extra": "Test Walker #1DEMO · Test Set (CC0). Not a player.\n    This could be yours: import your NFT and it walks the city as you"
+  },
+  {
+   "name": "phone guest: ranked asks to sign in",
+   "ok": true
+  },
+  {
+   "name": "phone: holding a finger on the screen jumps",
+   "ok": true,
+   "extra": {
+    "jumps": 1,
+    "vy": -70,
+    "ground": 0
+   }
+  },
+  {
+   "name": "phone: quitting a race puts you back in the city",
+   "ok": true
+  },
+  {
+   "name": "walking to the Arcade door opens the game menu",
+   "ok": true
+  },
+  {
+   "name": "both racers are in the same ranked lobby",
+   "ok": true
+  },
+  {
+   "name": "each racer sees the other on the course",
+   "ok": true,
+   "extra": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "desktop race runs at 55+ fps on the GPU",
+   "ok": true,
+   "extra": 60
+  },
+  {
+   "name": "results: the stronger racer wins with more points",
+   "ok": true,
+   "extra": [
+    [
+     "",
+     "Player",
+     "Time",
+     "Points",
+     "XP"
+    ],
+    [
+     "#1",
+     "DeskRacer",
+     "64.83 s",
+     "553",
+     "+45"
+    ],
+    [
+     "#2",
+     "PhoneRacer",
+     "79.67 s",
+     "207",
+     "+30"
+    ]
+   ]
+  },
+  {
+   "name": "results: both get XP",
+   "ok": true
+  },
+  {
+   "name": "board: today shows both racers, the winner first",
+   "ok": true,
+   "extra": [
+    "1 DeskRacer 553",
+    "2 PhoneRacer 207"
+   ]
+  },
+  {
+   "name": "board: prize banner and \"Season 1 starts soon\"",
+   "ok": true
+  },
+  {
+   "name": "board page: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "board page: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "profile: XP and the win are saved",
+   "ok": true,
+   "extra": {
+    "xp": 45,
+    "won": 1
+   }
+  },
+  {
+   "name": "after the race you are back in the city",
+   "ok": true
+  },
+  {
+   "name": "desktop: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "phone: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: nothing wider than the screen",
+   "ok": true
+  }
+ ]
+}

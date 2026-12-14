@@ -1,0 +1,42 @@
+{
+ "totalCount": 2,
+ "pageKey": null,
+ "ownedNfts": [
+  {
+   "contract": {
+    "address": "0x9C8fF314C9Bc7F6e59A9d9225Fb22946427eDC03",
+    "name": "Nouns"
+   },
+   "tokenId": "102",
+   "name": "Noun 102",
+   "image": {
+    "cachedUrl": "http://localhost:5921/assets/fixtures/c.png",
+    "pngUrl": "http://localhost:5921/assets/fixtures/c.png"
+   },
+   "raw": {
+    "metadata": {
+     "attributes": [
+      {
+       "trait_type": "head",
+       "value": "test"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "contract": {
+    "address": "0x1111111111111111111111111111111111111111",
+    "name": "Some Other Art"
+   },
+   "tokenId": "5",
+   "name": "Other #5",
+   "image": {
+    "cachedUrl": "http://localhost:5921/assets/fixtures/d.png"
+   },
+   "raw": {
+    "metadata": {}
+   }
+  }
+ ]
+}

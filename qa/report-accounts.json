@@ -1,0 +1,192 @@
+{
+ "at": "2026-12-14T14:03:14.437Z",
+ "passed": 31,
+ "failed": 0,
+ "results": [
+  {
+   "name": "the tag check says the name is free",
+   "ok": true
+  },
+  {
+   "name": "new player gets Verse ID #1",
+   "ok": true,
+   "extra": "Verse ID #1: now pick your NFT"
+  },
+  {
+   "name": "the Bitcoin wallet's NFTs are listed",
+   "ok": true,
+   "extra": [
+    "Bitcoin Puppet #8",
+    "NodeMonke #1563"
+   ]
+  },
+  {
+   "name": "A walks as the NFT (portrait on the character)",
+   "ok": true,
+   "extra": {
+    "id": "vaw-uuA4D",
+    "name": "TestHolder1",
+    "x": 450.10601806640625,
+    "y": 390.16046142578125,
+    "verse": 1,
+    "nft": "/portraits/b10ffb3a03fad338fcb28d5ede7fc9e8.png"
+   }
+  },
+  {
+   "name": "the portrait is a 48x48 PNG",
+   "ok": true
+  },
+  {
+   "name": "the flat background was cut out (corner is see-through)",
+   "ok": true,
+   "extra": {
+    "w": 48,
+    "a": 0
+   }
+  },
+  {
+   "name": "after linking Ethereum, both wallets' NFTs are listed",
+   "ok": true,
+   "extra": [
+    "Bitcoin Puppet #8",
+    "NodeMonke #1563",
+    "Noun 101",
+    "Other #5"
+   ]
+  },
+  {
+   "name": "the CryptoPunk box is offered for an Ethereum wallet",
+   "ok": true
+  },
+  {
+   "name": "a Punk the wallet does not hold is refused",
+   "ok": true
+  },
+  {
+   "name": "Punk #42 is now the active NFT",
+   "ok": true,
+   "extra": {
+    "id": 2,
+    "chain": "ethereum",
+    "collection": "cryptopunks",
+    "collectionName": "CryptoPunks",
+    "name": "Punk #42",
+    "number": "42",
+    "portrait": "/portraits/020822e0b1702ba7aed18464acbeab5d.png",
+    "color": "#ffcf5a"
+   }
+  },
+  {
+   "name": "XP and Verse ID survive the switch",
+   "ok": true,
+   "extra": {
+    "verse": 1,
+    "wallets": 2
+   }
+  },
+  {
+   "name": "switching NFT from My profile works",
+   "ok": true,
+   "extra": "Bitcoin Puppet #8"
+  },
+  {
+   "name": "a taken gamer tag is refused (any case)",
+   "ok": true
+  },
+  {
+   "name": "A sees the phone player with their NFT and Verse ID #2",
+   "ok": true,
+   "extra": {
+    "id": "nVTZQQJJt",
+    "name": "PhoneHolder2",
+    "x": 386.71923828125,
+    "y": 411.9827575683594,
+    "verse": 2,
+    "nft": "/portraits/2739ef13f111cf0f74f3dfd24d954cf6.png"
+   }
+  },
+  {
+   "name": "the player card shows Verse ID and the NFT name",
+   "ok": true,
+   "extra": "Verse ID #2 · Mad Lad #4202"
+  },
+  {
+   "name": "public profile shows the tag, Verse ID and NFT",
+   "ok": true,
+   "extra": "TestHolder1"
+  },
+  {
+   "name": "public profile shortens wallet addresses",
+   "ok": true,
+   "extra": ""
+  },
+  {
+   "name": "profile page: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "profile page: no console errors",
+   "ok": true,
+   "extra": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  {
+   "name": "an unknown profile says so",
+   "ok": true
+  },
+  {
+   "name": "a signature from another wallet is refused",
+   "ok": true,
+   "extra": 401
+  },
+  {
+   "name": "a used sign-in request cannot be replayed",
+   "ok": true,
+   "extra": 400
+  },
+  {
+   "name": "signing in again with a known wallet returns the same Verse ID",
+   "ok": true,
+   "extra": 1
+  },
+  {
+   "name": "you cannot look inside someone else's wallet",
+   "ok": true,
+   "extra": 403
+  },
+  {
+   "name": "an NFT that is not in the wallet is refused",
+   "ok": true,
+   "extra": 400
+  },
+  {
+   "name": "using another player's NFT is refused",
+   "ok": true,
+   "extra": 403
+  },
+  {
+   "name": "a wallet that belongs to another Verse ID cannot be linked",
+   "ok": true,
+   "extra": 409
+  },
+  {
+   "name": "desktop: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "phone: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: nothing wider than the screen",
+   "ok": true
+  }
+ ]
+}

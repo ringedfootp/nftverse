@@ -1,0 +1,131 @@
+{
+ "at": "2026-12-14T14:18:07.016Z",
+ "passed": 18,
+ "failed": 0,
+ "results": [
+  {
+   "name": "trait: both players in one ranked game",
+   "ok": true
+  },
+  {
+   "name": "trait: 10 questions were asked",
+   "ok": true,
+   "extra": 10
+  },
+  {
+   "name": "trait: the answer is never sent with the question",
+   "ok": true
+  },
+  {
+   "name": "trait: results have places, points and XP",
+   "ok": true
+  },
+  {
+   "name": "wars: three players in one ranked game",
+   "ok": true
+  },
+  {
+   "name": "wars: collections are the teams",
+   "ok": true,
+   "extra": [
+    "Nouns",
+    "Milady Maker",
+    "Free agents"
+   ]
+  },
+  {
+   "name": "wars: someone wins and somebody was knocked out",
+   "ok": true,
+   "extra": "Free agents"
+  },
+  {
+   "name": "wars: places 1 to 3",
+   "ok": true
+  },
+  {
+   "name": "wars practice: three training dummies, named as dummies",
+   "ok": true,
+   "extra": [
+    "Guest 4568",
+    "Training dummy 1",
+    "Training dummy 2",
+    "Training dummy 3"
+   ]
+  },
+  {
+   "name": "collection board: Nouns and Milady have points, free players are not a collection",
+   "ok": true,
+   "extra": [
+    "nouns",
+    "milady"
+   ]
+  },
+  {
+   "name": "player board counts all games",
+   "ok": true,
+   "extra": [
+    [
+     "QuizC",
+     330
+    ],
+    [
+     "QuizA",
+     198
+    ],
+    [
+     "QuizB",
+     175
+    ]
+   ]
+  },
+  {
+   "name": "friend request is sent",
+   "ok": true
+  },
+  {
+   "name": "asking back makes you friends",
+   "ok": true,
+   "extra": [
+    {
+     "verse": 2,
+     "tag": "QuizB",
+     "nft": "",
+     "status": "friends",
+     "where": "Offline"
+    }
+   ]
+  },
+  {
+   "name": "achievements: friend, first-ranked and first-steps were earned",
+   "ok": true,
+   "extra": [
+    "first-ranked",
+    "first-steps",
+    "first-win",
+    "friend"
+   ]
+  },
+  {
+   "name": "friends list says where a friend is",
+   "ok": true
+  },
+  {
+   "name": "invite reaches the other player in the city",
+   "ok": true,
+   "extra": {
+    "from": "QuizA",
+    "game": "trait",
+    "gameName": "Trait Hunter",
+    "roomId": "TVRSPStQF"
+   }
+  },
+  {
+   "name": "the invited player joins the private game",
+   "ok": true
+  },
+  {
+   "name": "a report is stored for the owner",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "nfts": [
+  {
+   "chain": "bitcoin",
+   "collection": "bitcoin-puppets",
+   "collectionName": "Bitcoin Puppets",
+   "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1i0",
+   "number": 8,
+   "name": "Bitcoin Puppet #8",
+   "image": "http://localhost:5921/assets/fixtures/a.png",
+   "traits": [
+    {
+     "type": "Hats",
+     "value": "Cap"
+    }
+   ],
+   "confirmed": true
+  },
+  {
+   "chain": "bitcoin",
+   "collection": "nodemonkes",
+   "collectionName": "NodeMonkes",
+   "token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1i0",
+   "number": 1563,
+   "name": "NodeMonke #1563",
+   "image": "http://localhost:5921/assets/fixtures/b.png",
+   "traits": [],
+   "confirmed": false
+  }
+ ]
+}

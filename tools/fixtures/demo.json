@@ -1,0 +1,32 @@
+[
+ {
+  "collection": "nouns",
+  "collectionName": "Test Set",
+  "name": "Test Walker #1",
+  "number": 1,
+  "chain": "ethereum",
+  "licence": "CC0",
+  "color": "#ffe066",
+  "image": "http://localhost:5921/assets/fixtures/a.png"
+ },
+ {
+  "collection": "nouns",
+  "collectionName": "Test Set",
+  "name": "Test Walker #2",
+  "number": 2,
+  "chain": "ethereum",
+  "licence": "CC0",
+  "color": "#ffe066",
+  "image": "http://localhost:5921/assets/fixtures/b.png"
+ },
+ {
+  "collection": "nouns",
+  "collectionName": "Test Set",
+  "name": "Test Walker #3",
+  "number": 3,
+  "chain": "ethereum",
+  "licence": "CC0",
+  "color": "#ffe066",
+  "image": "http://localhost:5921/assets/fixtures/c.png"
+ }
+]

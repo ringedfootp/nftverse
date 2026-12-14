@@ -1,0 +1,5 @@
+NFTVERSE: an independent fan game. Not made by, endorsed by or partnered with any NFT collection.
+
+The code in this folder was written for this project. Third-party art, sound, fonts and libraries
+keep their own licences, listed in CREDITS.md (Kenney packs are CC0 1.0).
+Holders' NFT pictures are never stored in this folder: they are read from the chain when the holder brings them in.

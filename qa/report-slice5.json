@@ -1,0 +1,208 @@
+{
+ "at": "2026-12-14T14:10:53.174Z",
+ "passed": 34,
+ "failed": 0,
+ "results": [
+  {
+   "name": "admin: a wrong key is refused",
+   "ok": true
+  },
+  {
+   "name": "admin: the owner sees recent ranked scores",
+   "ok": true
+  },
+  {
+   "name": "admin: a removed score leaves the board",
+   "ok": true,
+   "extra": [
+    "BoardTop"
+   ]
+  },
+  {
+   "name": "admin: a banned player has no public profile",
+   "ok": true
+  },
+  {
+   "name": "admin: a bad treasury address is refused",
+   "ok": true
+  },
+  {
+   "name": "admin: the treasury address saves",
+   "ok": true
+  },
+  {
+   "name": "admin: a payout without a real-looking transaction is refused",
+   "ok": true
+  },
+  {
+   "name": "admin: the API is shut without the key",
+   "ok": true
+  },
+  {
+   "name": "prizes: banner, \"Season 1 starts soon\", rules",
+   "ok": true
+  },
+  {
+   "name": "prizes: the treasury address shows once the owner sets it",
+   "ok": true
+  },
+  {
+   "name": "prizes: no payouts yet says so plainly",
+   "ok": true
+  },
+  {
+   "name": "prizes: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "prizes: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "share card: a 1200x630 PNG",
+   "ok": true
+  },
+  {
+   "name": "profile page carries Open Graph + X card tags for the share card",
+   "ok": true
+  },
+  {
+   "name": "a banned player has no share card",
+   "ok": true
+  },
+  {
+   "name": "gallery: every collection is listed",
+   "ok": true,
+   "extra": [
+    "CryptoPunks",
+    "Bored Ape Yacht Club",
+    "Pudgy Penguins",
+    "Azuki",
+    "Milady Maker",
+    "Nouns",
+    "Mad Lads",
+    "SMB Gen2",
+    "Bitcoin Puppets",
+    "NodeMonkes",
+    "Moonbirds",
+    "mfers",
+    "CrypToadz"
+   ]
+  },
+  {
+   "name": "gallery: pictures only on CC0 collections",
+   "ok": true,
+   "extra": [
+    {
+     "name": "Nouns",
+     "cc0": true,
+     "imgs": 8
+    },
+    {
+     "name": "Moonbirds",
+     "cc0": true,
+     "imgs": 8
+    },
+    {
+     "name": "mfers",
+     "cc0": true,
+     "imgs": 8
+    },
+    {
+     "name": "CrypToadz",
+     "cc0": true,
+     "imgs": 8
+    }
+   ]
+  },
+  {
+   "name": "gallery: players are listed",
+   "ok": true
+  },
+  {
+   "name": "gallery: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "gallery: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: Collection District plots show live counts in words",
+   "ok": true,
+   "extra": [
+    "CryptoPunks\n0 holders · 0 here",
+    "Bored Ape Yacht Club\n0 holders · 0 here",
+    "Pudgy Penguins\n0 holders · 0 here"
+   ]
+  },
+  {
+   "name": "desktop: the Hall of Fame shows the real top of the board",
+   "ok": true,
+   "extra": "Hall of Fame\n#1 BoardTop\nSeason 1 starts soon"
+  },
+  {
+   "name": "coin shower: a Bitcoin block drops 24 coins in the plaza",
+   "ok": true
+  },
+  {
+   "name": "coin shower: the toast names the block, once (one city connection)",
+   "ok": true,
+   "extra": [
+    "Bitcoin block 900,962 was just found: coins are falling in Genesis Plaza for a minute."
+   ]
+  },
+  {
+   "name": "coin shower: walking over a coin picks it up (+2 XP for a signed-in player)",
+   "ok": true,
+   "extra": "Coin! +2 XP"
+  },
+  {
+   "name": "coin shower: the XP is saved on the server (2 per coin, every coin walked over)",
+   "ok": true,
+   "extra": [
+    0,
+    2
+   ]
+  },
+  {
+   "name": "the NFT Gallery door offers the gallery and prize pages",
+   "ok": true,
+   "extra": "NFT GalleryEvery collection you can bring, its licence, and who plays as one.\n  "
+  },
+  {
+   "name": "desktop: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "phone: Collection District plots show live counts in words",
+   "ok": true,
+   "extra": [
+    "CryptoPunks\n0 holders · 0 here",
+    "Bored Ape Yacht Club\n0 holders · 0 here",
+    "Pudgy Penguins\n0 holders · 0 here"
+   ]
+  },
+  {
+   "name": "phone: the Hall of Fame shows the real top of the board",
+   "ok": true,
+   "extra": "Hall of Fame\n#1 BoardTop\nSeason 1 starts soon"
+  },
+  {
+   "name": "phone: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: nothing wider than the screen",
+   "ok": true
+  }
+ ]
+}

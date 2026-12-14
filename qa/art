@@ -1,0 +1,234 @@
+{
+ "at": "2026-12-14T14:11:06.581Z",
+ "passed": 43,
+ "failed": 0,
+ "results": [
+  {
+   "name": "served: /assets/art/wordmark.png",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "served: /assets/art/icon-32.png",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "served: /assets/art/icon-192.png",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "served: /assets/art/apple-touch-icon.png",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "served: /assets/art/og.jpg",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "served: /assets/art/cabinet.png",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "served: /assets/art/chars-extra.png",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "served: /assets/art/share-bg.png",
+   "ok": true,
+   "extra": 200
+  },
+  {
+   "name": "desktop: the logo is our wordmark and it loads",
+   "ok": true
+  },
+  {
+   "name": "desktop: tab icons and link preview tags",
+   "ok": true,
+   "extra": {
+    "icons": 3,
+    "og": "https://nftverse.tech/assets/art/og.jpg",
+    "tw": "summary_large_image"
+   }
+  },
+  {
+   "name": "desktop: the picker offers 10 characters, 4 of them new",
+   "ok": true,
+   "extra": 10
+  },
+  {
+   "name": "desktop: a new character walks the city from our sheet",
+   "ok": true,
+   "extra": {
+    "tex": "chars2",
+    "frame": 24,
+    "w": 32,
+    "skin": 8
+   }
+  },
+  {
+   "name": "desktop: it has a walk (frames from our sheet)",
+   "ok": true,
+   "extra": {
+    "playing": true,
+    "key": "w82",
+    "tex": "chars2"
+   }
+  },
+  {
+   "name": "desktop: the Arcade sheet shows our cabinet",
+   "ok": true
+  },
+  {
+   "name": "desktop: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "desktop: no console errors (city)",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: /board has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "desktop: /board has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: /prizes has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "desktop: /prizes has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: /gallery has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "desktop: /gallery has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: /u/PixelPal has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "desktop: a profile shows the new character",
+   "ok": true,
+   "extra": "url(\"http://localhost:5921/assets/art/chars-extra.png\")"
+  },
+  {
+   "name": "desktop: /u/PixelPal has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: the logo is our wordmark and it loads",
+   "ok": true
+  },
+  {
+   "name": "phone: tab icons and link preview tags",
+   "ok": true,
+   "extra": {
+    "icons": 3,
+    "og": "https://nftverse.tech/assets/art/og.jpg",
+    "tw": "summary_large_image"
+   }
+  },
+  {
+   "name": "phone: the picker offers 10 characters, 4 of them new",
+   "ok": true,
+   "extra": 10
+  },
+  {
+   "name": "phone: a new character walks the city from our sheet",
+   "ok": true,
+   "extra": {
+    "tex": "chars2",
+    "frame": 24,
+    "w": 32,
+    "skin": 8
+   }
+  },
+  {
+   "name": "phone: it has a walk (frames from our sheet)",
+   "ok": true,
+   "extra": {
+    "playing": true,
+    "key": "w82",
+    "tex": "chars2"
+   }
+  },
+  {
+   "name": "phone: the Arcade sheet shows our cabinet",
+   "ok": true
+  },
+  {
+   "name": "phone: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "phone: no console errors (city)",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: /board has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "phone: /board has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: /prizes has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "phone: /prizes has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: /gallery has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "phone: /gallery has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: /u/PixelPal has the wordmark and icons",
+   "ok": true
+  },
+  {
+   "name": "phone: a profile shows the new character",
+   "ok": true,
+   "extra": "url(\"http://localhost:5921/assets/art/chars-extra.png\")"
+  },
+  {
+   "name": "phone: /u/PixelPal has no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "share card: 1200x630 PNG on our background",
+   "ok": true,
+   "extra": 435941
+  }
+ ]
+}

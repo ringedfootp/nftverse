@@ -1,0 +1,125 @@
+{
+ "at": "2026-12-14T14:05:55.340Z",
+ "passed": 12,
+ "failed": 0,
+ "results": [
+  {
+   "name": "a guest cannot join a ranked race",
+   "ok": true,
+   "extra": "Ranked races need a Verse ID: sign in with your wallet first."
+  },
+  {
+   "name": "practice race finishes in 60-90 s",
+   "ok": true,
+   "extra": {
+    "name": "Guest 5075",
+    "verse": 0,
+    "place": 1,
+    "detail": "62.80 s",
+    "points": 0,
+    "xp": 0,
+    "note": "",
+    "left": false,
+    "team": "",
+    "new": [],
+    "time": 62.8
+   }
+  },
+  {
+   "name": "practice gives no points",
+   "ok": true
+  },
+  {
+   "name": "two ranked racers land in the same race",
+   "ok": true
+  },
+  {
+   "name": "one player cannot be in two ranked games",
+   "ok": true,
+   "extra": "You are already in a ranked game."
+  },
+  {
+   "name": "the better runner wins",
+   "ok": true,
+   "extra": {
+    "A": {
+     "name": "RunnerA",
+     "verse": 1,
+     "place": 1,
+     "detail": "63.57 s",
+     "points": 579,
+     "xp": 45,
+     "note": "",
+     "left": false,
+     "team": "",
+     "new": [
+      "On the board",
+      "Off the line",
+      "Speedrunner",
+      "Winner"
+     ],
+     "time": 63.57
+    },
+    "B": {
+     "name": "RunnerB",
+     "verse": 2,
+     "place": 2,
+     "detail": "80.03 s",
+     "points": 199,
+     "xp": 30,
+     "note": "",
+     "left": false,
+     "team": "",
+     "new": [
+      "On the board",
+      "Off the line"
+     ],
+     "time": 80.03
+    }
+   }
+  },
+  {
+   "name": "ranked points are given",
+   "ok": true,
+   "extra": [
+    579,
+    199
+   ]
+  },
+  {
+   "name": "both racers see the same results",
+   "ok": true
+  },
+  {
+   "name": "the day board lists both, best first",
+   "ok": true,
+   "extra": [
+    [
+     "RunnerA",
+     579
+    ],
+    [
+     "RunnerB",
+     199
+    ]
+   ]
+  },
+  {
+   "name": "the board says Season 1 has not started",
+   "ok": true
+  },
+  {
+   "name": "the saved ranked replay re-runs to the same finish times",
+   "ok": true
+  },
+  {
+   "name": "XP and games played are saved",
+   "ok": true,
+   "extra": {
+    "xp": 45,
+    "played": 1,
+    "won": 1
+   }
+  }
+ ]
+}

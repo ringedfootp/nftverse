@@ -1,0 +1,193 @@
+{
+ "at": "2026-12-14T14:19:17.471Z",
+ "passed": 24,
+ "failed": 0,
+ "results": [
+  {
+   "name": "wars practice: three training dummies, named as dummies",
+   "ok": true,
+   "extra": [
+    "Training dummy 1",
+    "Training dummy 2",
+    "Training dummy 3"
+   ]
+  },
+  {
+   "name": "phone: the touch stick moves your fighter",
+   "ok": true,
+   "extra": {
+    "before": {
+     "x": 362.7382507324219,
+     "y": 184.49951171875
+    },
+    "after": {
+     "x": 394.34722433856984,
+     "y": 144.88459420341303
+    }
+   }
+  },
+  {
+   "name": "phone: the Dash button dashes (then cools down)",
+   "ok": true,
+   "extra": "Dash 1.9"
+  },
+  {
+   "name": "phone: quitting puts you back in the city",
+   "ok": true
+  },
+  {
+   "name": "the other player sees \"Accept friend\" on the card",
+   "ok": true,
+   "extra": "Accept friendInvite to a gameReportMuteClose"
+  },
+  {
+   "name": "friends list: DeskFriend, written as \"In the city\" (no dots)",
+   "ok": true,
+   "extra": "DeskFriendIn the cityInviteRemove"
+  },
+  {
+   "name": "the invite pops up for the friend",
+   "ok": true,
+   "extra": "DeskFriend invites you to Trait Hunter"
+  },
+  {
+   "name": "both friends are in the same private game",
+   "ok": true
+  },
+  {
+   "name": "trait results: both players, \"with friends\", right answers counted, no points",
+   "ok": true,
+   "extra": {
+    "title": "Trait Hunter · with friends",
+    "rows": [
+     [
+      "",
+      "Player",
+      "Result",
+      "",
+      "XP"
+     ],
+     [
+      "#1",
+      "DeskFriend",
+      "2/10 right · 299 pts",
+      "",
+      "+22"
+     ],
+     [
+      "#2",
+      "PhoneFriend",
+      "2/10 right · 296 pts",
+      "",
+      "+7"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "wars: each player sees the other",
+   "ok": true,
+   "extra": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "desktop wars runs at 55+ fps on the GPU",
+   "ok": true,
+   "extra": 60
+  },
+  {
+   "name": "wars results: a winner, places 1 and 2, points and XP",
+   "ok": true,
+   "extra": {
+    "title": "PhoneFriend win · JPEG Wars · ranked",
+    "rows": [
+     [
+      "",
+      "Player",
+      "Result",
+      "Points",
+      "XP"
+     ],
+     [
+      "#1",
+      "PhoneFriend",
+      "1 knock-out · winning team",
+      "240",
+      "+40"
+     ],
+     [
+      "#2",
+      "DeskFriend",
+      "0 knock-outs",
+      "0",
+      "+20"
+     ]
+    ],
+    "ach": ""
+   }
+  },
+  {
+   "name": "board: the JPEG Wars tab lists the winner (0-point players are left off)",
+   "ok": true,
+   "extra": [
+    "1 PhoneFriend 240"
+   ]
+  },
+  {
+   "name": "board: the Collections tab explains itself when no holder has played",
+   "ok": true
+  },
+  {
+   "name": "board page: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "profile: achievements show by name (Plus one, On the board)",
+   "ok": true,
+   "extra": [
+    "Plus one",
+    "On the board",
+    "Last one standing",
+    "Winner"
+   ]
+  },
+  {
+   "name": "board and profile pages: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "report: the reporter is thanked",
+   "ok": true,
+   "extra": "Report about PhoneFriend sent. Thank you: the city is moderated by hand."
+  },
+  {
+   "name": "desktop: back in the city",
+   "ok": true
+  },
+  {
+   "name": "desktop: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "phone: back in the city",
+   "ok": true
+  },
+  {
+   "name": "phone: no console errors",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: nothing wider than the screen",
+   "ok": true
+  }
+ ]
+}

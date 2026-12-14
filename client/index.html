@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>NFTVERSE: your NFT, playable</title>
+<meta name="description" content="A pixel city in the browser where your NFT walks around as you. Meet other holders, play short competitive games, climb the prize board.">
+<meta name="theme-color" content="#0a0a1f">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/art/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/art/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/art/apple-touch-icon.png">
+<meta property="og:title" content="NFTVERSE: your NFT, playable">
+<meta property="og:description" content="A pixel city in the browser where your NFT walks around as you. Meet other holders, play short games, climb the prize board. An independent fan game.">
+<meta property="og:image" content="https://nftverse.tech/assets/art/og.jpg">
+<meta property="og:url" content="https://nftverse.tech/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nftverse.tech/assets/art/og.jpg">
+<link rel="preload" href="/fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/client/style.css">
+<script>if (navigator.webdriver) document.documentElement.classList.add('wd');</script>
+</head>
+<body class="landing">
+<section id="stage" aria-label="The live city">
+  <div id="world" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="brand" href="/"><img src="/assets/art/wordmark.png" alt="NFTVERSE" width="356" height="64"></a>
+    <span class="live" id="live" aria-live="polite"></span>
+    <button class="iconbtn" id="gamesBtn" type="button" hidden>Games</button>
+    <button class="iconbtn" id="menuBtn" type="button" hidden aria-label="Menu">Menu</button>
+  </header>
+
+  <div class="hero" id="hero">
+    <p class="kicker">Independent fan game · every NFT is playable</p>
+    <h1>Your NFT walks.<br>You meet the holders.<br>You compete.</h1>
+    <p class="lede">A pixel city in the browser. Bring an NFT from Ethereum, Solana or Bitcoin, or play as a free character. Short games, a public board, a $1,000 USDC prize pool.</p>
+    <div class="cta">
+      <button class="btn primary" id="playBtn" type="button">Play now, free</button>
+      <button class="btn" id="nftBtn" type="button">Bring your NFT</button>
+    </div>
+    <p class="prizeline"><a href="/board">$1,000 USDC prize pool for the top players · see the board</a></p>
+    <p class="fine" id="heroNote">No sign-up to walk around. What you see behind this card is the live city.</p>
+  </div>
+
+  <!-- in-game HUD -->
+  <div id="hud" hidden>
+    <div class="place" id="place"></div>
+    <div class="chatlog" id="chatlog" aria-live="polite"></div>
+    <form class="chatbar" id="chatbar" autocomplete="off">
+      <input id="chatInput" maxlength="140" placeholder="Say something (Enter)" aria-label="Chat message" enterkeyhint="send">
+      <button class="btn small" type="submit">Say</button>
+    </form>
+    <button class="btn round" id="chatBtn" type="button" aria-label="Chat">Chat</button>
+    <div class="joy" id="joy" hidden><img class="pad" src="/assets/kenney/mobile-controls/joy-pad.png" alt=""><img class="nub" src="/assets/kenney/mobile-controls/joy-nub.png" alt=""></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <!-- choose a look -->
+  <div class="sheet" id="picker" hidden role="dialog" aria-labelledby="pickTitle">
+    <h2 id="pickTitle">Pick a character</h2>
+    <p class="fine">Free characters for everyone. Holders bring their own NFT in the next step of the game.</p>
+    <div class="skins" id="skins"></div>
+    <div class="cta"><button class="btn primary" id="goBtn" type="button">Walk in</button><button class="btn ghost" id="pickClose" type="button">Back</button></div>
+  </div>
+
+  <!-- someone's card -->
+  <div class="sheet card" id="card" hidden role="dialog" aria-labelledby="cardName">
+    <div class="cardtop"><div class="avatar" id="cardAvatar"></div><div><h2 id="cardName"></h2><p class="fine" id="cardSub"></p></div></div>
+    <div class="cta" id="cardActions"></div>
+  </div>
+
+  <!-- menu -->
+  <div class="sheet" id="menu" hidden role="dialog" aria-label="Menu">
+    <div class="cta col" id="menuActions">
+      <button class="btn" id="meBtn" type="button" hidden>My profile</button>
+      <button class="btn" id="arcadeMenuBtn" type="button">Arcade games</button>
+      <button class="btn" id="friendsBtn" type="button" hidden>Friends</button>
+      <a class="btn" href="/board">Leaderboard</a>
+      <a class="btn" href="/prizes">Prize pool</a>
+      <a class="btn" href="/gallery">NFT Gallery</a>
+      <button class="btn" id="nftMenuBtn" type="button">Bring or switch your NFT</button>
+      <button class="btn" id="leaveBtn" type="button">Leave the city</button>
+      <button class="btn ghost" id="menuClose" type="button">Close</button>
+    </div>
+  </div>
+  <div class="sheet" id="acct" hidden role="dialog" aria-label="Your account"></div>
+
+  <!-- the Arcade: pick a game -->
+  <div class="sheet" id="arcade" hidden role="dialog" aria-labelledby="arcadeTitle">
+    <div class="arcadehead"><img src="/assets/art/cabinet.png" alt="" width="30" height="48"><h2 id="arcadeTitle">The Arcade</h2></div>
+    <p class="fine">Short games, run and scored on the server. Ranked races count for the board and the <a href="/board">$1,000 USDC prize pool</a>. Practice is free play, no points.</p>
+    <div class="games">
+      <div class="game">
+        <img src="/assets/kenney/pixel-platformer/tilemap-characters_packed.png" alt="" class="gthumb" style="object-position:0 0">
+        <div><b>JPEG Run</b><span class="fine">2 to 8 racers, about a minute. Hold to jump, jump again in the air.</span></div>
+        <div class="gbtns"><button class="btn small" data-play="run:practice" type="button">Practice</button><button class="btn small primary" data-play="run:ranked" type="button">Ranked</button></div>
+      </div>
+      <div class="game">
+        <img src="/assets/trait-hunter/nouns-222.png" alt="" class="gthumb pic">
+        <div><b>Trait Hunter</b><span class="fine">10 quick rounds: which collection is this picture, or this trait? Faster right answers score more.</span></div>
+        <div class="gbtns"><button class="btn small" data-play="trait:practice" type="button">Practice</button><button class="btn small primary" data-play="trait:ranked" type="button">Ranked</button></div>
+      </div>
+      <div class="game">
+        <img src="/assets/kenney/tiny-battle/tilemap_packed.png" alt="" class="gthumb" style="object-position:-256px -112px;width:16px;height:16px;transform:scale(2)">
+        <div><b>JPEG Wars</b><span class="fine">Collection against collection. Move and dash; you throw JPEGs on your own. Last team standing wins.</span></div>
+        <div class="gbtns"><button class="btn small" data-play="wars:practice" type="button">Practice</button><button class="btn small primary" data-play="wars:ranked" type="button">Ranked</button></div>
+      </div>
+    </div>
+    <p class="fine">Play with a friend: open their card in the city and press Invite.</p>
+    <div class="cta"><a class="btn small ghost" href="/board">Leaderboard</a><button class="btn small ghost" id="arcadeClose" type="button">Close</button></div>
+  </div>
+
+  <!-- in a race -->
+  <div id="runHud" hidden>
+    <div class="runtop"><span id="runPlace"></span><span id="runTime"></span><button class="iconbtn" id="runQuit" type="button">Quit</button></div>
+    <div class="runbar"><i id="runProg"></i></div>
+    <div class="runmsg" id="runMsg"></div>
+    <p class="runhint" id="runHint">Hold to jump. Jump again in the air. Space works too.</p>
+  </div>
+  <!-- Trait Hunter -->
+  <div class="sheet quiz" id="quiz" hidden role="dialog" aria-labelledby="quizPrompt">
+    <div class="quiztop"><span id="quizRound"></span><span id="quizScore"></span><button class="iconbtn" id="quizQuit" type="button">Quit</button></div>
+    <div class="runbar"><i id="quizTime"></i></div>
+    <p class="quizmsg" id="quizMsg"></p>
+    <div class="quizq" id="quizQ">
+      <h2 id="quizPrompt"></h2>
+      <img id="quizPic" alt="" hidden>
+      <p class="clue" id="quizClue" hidden></p>
+    </div>
+    <div class="opts" id="quizOpts"></div>
+    <ol class="quizboard" id="quizBoard"></ol>
+  </div>
+  <!-- JPEG Wars -->
+  <div id="warsHud" hidden>
+    <div class="runtop"><span id="warsInfo"></span><span id="warsTime"></span><button class="iconbtn" id="warsQuit" type="button">Quit</button></div>
+    <div class="runmsg" id="warsMsg"></div>
+    <p class="runhint" id="warsHint">Move with WASD, the arrows or the stick. Space dashes. You throw on your own when an enemy is close.</p>
+    <button class="btn dash" id="warsDash" type="button">Dash</button>
+  </div>
+  <!-- an invite from a friend -->
+  <div class="sheet" id="invite" hidden role="dialog" aria-labelledby="inviteText">
+    <h2 id="inviteText"></h2>
+    <p class="fine">A game between friends: it does not count for the board.</p>
+    <div class="cta"><button class="btn primary" id="inviteJoin" type="button">Join</button><button class="btn ghost" id="inviteNo" type="button">Not now</button></div>
+  </div>
+  <!-- pick a game to invite someone to -->
+  <div class="sheet" id="invitePick" hidden role="dialog" aria-labelledby="invitePickTitle">
+    <h2 id="invitePickTitle"></h2>
+    <div class="cta col"><button class="btn" data-invite="run" type="button">JPEG Run</button><button class="btn" data-invite="trait" type="button">Trait Hunter</button><button class="btn" data-invite="wars" type="button">JPEG Wars</button><button class="btn ghost" id="invitePickClose" type="button">Close</button></div>
+  </div>
+  <!-- friends -->
+  <div class="sheet" id="friends" hidden role="dialog" aria-labelledby="friendsTitle">
+    <h2 id="friendsTitle">Friends</h2>
+    <ul class="friends" id="friendList"></ul>
+    <form class="addfriend" id="addFriend"><input id="addFriendTag" maxlength="24" placeholder="Gamer tag" aria-label="Gamer tag" autocomplete="off"><button class="btn small" type="submit">Add</button></form>
+    <div class="cta"><button class="btn ghost" id="friendsClose" type="button">Close</button></div>
+  </div>
+  <div class="sheet" id="results" hidden role="dialog" aria-labelledby="resTitle">
+    <h2 id="resTitle">Results</h2>
+    <table class="res" id="resTable"></table>
+    <p class="fine" id="resNote"></p>
+    <p class="fine newach" id="resAch" hidden></p>
+    <div class="cta"><button class="btn primary" id="resAgain" type="button">Race again</button><a class="btn" href="/board">Board</a><button class="btn ghost" id="resBack" type="button">Back to the city</button></div>
+  </div>
+  <div class="conn" id="conn" hidden></div>
+</section>
+
+<main id="more">
+  <section class="row">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Walk in.</b> Pick a free character and you are in the city with everyone who is online right now.</li>
+      <li><b>Bring your NFT.</b> Connect your wallet and sign a message. Your NFT becomes your character. Nothing is ever transferred.</li>
+      <li><b>Compete.</b> Short games in the Arcade, scored on the server. Points count for you and for your collection.</li>
+    </ol>
+  </section>
+  <section class="row">
+    <h2>The city</h2>
+    <ul class="places">
+      <li><b>Genesis Plaza</b> where everyone arrives and talks.</li>
+      <li><b>The Arcade</b> the doors to the games.</li>
+      <li><b>Collection District</b> one square per collection.</li>
+      <li><b>The Arena</b> tournaments and the board.</li>
+      <li><b>NFT Gallery</b> collections and player profiles.</li>
+    </ul>
+  </section>
+  <section class="row">
+    <h2>Fair play</h2>
+    <p>Every character has the same speed and the same hitbox, whatever the NFT is worth. Games are run and scored on the server. Entry is free. Prizes are paid by hand from a public treasury, with every payout listed.</p>
+    <p class="fine">NFTVERSE is an independent fan game. It is not made by, endorsed by or partnered with any NFT collection. A holder's NFT picture is shown because the holder brought it.</p>
+  </section>
+  <footer class="foot"><span data-product>NFTVERSE</span> <span id="ver"></span> · art: Kenney (CC0) and our own · <a href="/CREDITS.md">credits</a></footer>
+</main>
+
+<script src="/vendor/phaser.min.js"></script>
+<script src="/vendor/colyseus.js"></script>
+<script type="module" src="/client/main.js"></script>
+</body>
+</html>

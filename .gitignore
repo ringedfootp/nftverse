@@ -1,0 +1,9 @@
+node_modules/
+.data/
+.env*
+.run/
+qa/shots/*.png
+.claude/settings.local.json
+
+# third-party reference screenshots (inspiration board): local only, never published
+design-refs/

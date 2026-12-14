@@ -1,0 +1,224 @@
+{
+ "at": "2026-12-14T14:03:05.441Z",
+ "passed": 35,
+ "failed": 0,
+ "results": [
+  {
+   "name": "phone: landing watches the live city",
+   "ok": true,
+   "extra": "watch"
+  },
+  {
+   "name": "phone: title names the product",
+   "ok": true,
+   "extra": "NFTVERSE: your NFT, playable"
+  },
+  {
+   "name": "phone: the world fills the first screen",
+   "ok": true,
+   "extra": {
+    "w": 430,
+    "h": 932,
+    "vw": 430,
+    "vh": 932
+   }
+  },
+  {
+   "name": "phone: intro card leaves most of the world visible",
+   "ok": true,
+   "extra": {
+    "top": 502.890625,
+    "bottom": 914,
+    "h": 932
+   }
+  },
+  {
+   "name": "phone: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "phone: live player count is shown",
+   "ok": true,
+   "extra": "0 players in the city now"
+  },
+  {
+   "name": "phone: frame rate on the real GPU >= 55",
+   "ok": true,
+   "extra": {
+    "fps": 60,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D"
+   }
+  },
+  {
+   "name": "phone: no console errors on landing",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: landing watches the live city",
+   "ok": true,
+   "extra": "watch"
+  },
+  {
+   "name": "desktop: title names the product",
+   "ok": true,
+   "extra": "NFTVERSE: your NFT, playable"
+  },
+  {
+   "name": "desktop: the world fills the first screen",
+   "ok": true,
+   "extra": {
+    "w": 1280,
+    "h": 800,
+    "vw": 1280,
+    "vh": 800
+   }
+  },
+  {
+   "name": "desktop: intro card leaves most of the world visible",
+   "ok": true,
+   "extra": {
+    "top": 398.84375,
+    "bottom": 768,
+    "h": 800
+   }
+  },
+  {
+   "name": "desktop: nothing wider than the screen",
+   "ok": true
+  },
+  {
+   "name": "desktop: live player count is shown",
+   "ok": true,
+   "extra": "0 players in the city now"
+  },
+  {
+   "name": "desktop: frame rate on the real GPU >= 55",
+   "ok": true,
+   "extra": {
+    "fps": 60,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D"
+   }
+  },
+  {
+   "name": "desktop: no console errors on landing",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "both players are in the same city",
+   "ok": true,
+   "extra": [
+    2,
+    2
+   ]
+  },
+  {
+   "name": "A sees B by name",
+   "ok": true,
+   "extra": "Guest 5535"
+  },
+  {
+   "name": "B sees A by name",
+   "ok": true,
+   "extra": "Guest 8502"
+  },
+  {
+   "name": "guests get a guest tag and no Verse ID",
+   "ok": true,
+   "extra": "Guest 8502"
+  },
+  {
+   "name": "A moved with the keyboard",
+   "ok": true,
+   "extra": 87
+  },
+  {
+   "name": "B sees A where A is (within 3 px)",
+   "ok": true,
+   "extra": {
+    "onA": [
+     414.17852783203125,
+     468.342735
+    ],
+    "onB": [
+     414.20001220703125,
+     468.29998779296875
+    ]
+   }
+  },
+  {
+   "name": "B moved down with the joystick",
+   "ok": true,
+   "extra": 80
+  },
+  {
+   "name": "A sees B where B is (within 3 px)",
+   "ok": true,
+   "extra": {
+    "onB": [
+     428.2464599609375,
+     451.35817880096477
+    ],
+    "onA": [
+     428.20001220703125,
+     451.3999938964844
+    ]
+   }
+  },
+  {
+   "name": "B got A's chat line",
+   "ok": true
+  },
+  {
+   "name": "A got B's chat line",
+   "ok": true
+  },
+  {
+   "name": "the word filter blanks a blocked word",
+   "ok": true,
+   "extra": [
+    "Guest 8502: this is ****"
+   ]
+  },
+  {
+   "name": "click-to-walk moves A",
+   "ok": true,
+   "extra": 85
+  },
+  {
+   "name": "a player card opens with Mute",
+   "ok": true
+  },
+  {
+   "name": "the server refuses a teleport and snaps back",
+   "ok": true,
+   "extra": {
+    "x": 329,
+    "y": 476
+   }
+  },
+  {
+   "name": "when A leaves, B sees one player",
+   "ok": true
+  },
+  {
+   "name": "desktop: no console errors in play",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "phone: no console errors in play",
+   "ok": true,
+   "extra": []
+  },
+  {
+   "name": "desktop: nothing wider than the screen in play",
+   "ok": true
+  },
+  {
+   "name": "phone: nothing wider than the screen in play",
+   "ok": true
+  }
+ ]
+}

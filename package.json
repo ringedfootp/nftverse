@@ -1,0 +1,22 @@
+{
+  "name": "nftverse",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "description": "NFTVERSE: a multiplayer pixel city where your NFT walks around as you.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.18.30",
+    "@colyseus/schema": "^5.0.53",
+    "@colyseus/sdk": "^0.18.10",
+    "@colyseus/ws-transport": "^0.18.5",
+    "@noble/curves": "^2.5.0",
+    "bip322-js": "^4.0.1",
+    "express": "^5.3.0",
+    "phaser": "^3.90.0",
+    "sharp": "^0.35.6",
+    "viem": "^2.58.13"
+  }
+}
